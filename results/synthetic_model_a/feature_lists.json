@@ -1,0 +1,66 @@
+{
+  "keys": [
+    "date",
+    "route_id",
+    "target_date"
+  ],
+  "target": "next_week_shipping_delay_days",
+  "model_A_features": [
+    "port_congestion_index",
+    "geopolitical_risk_score",
+    "container_availability_index",
+    "origin_active_event_count",
+    "weather_disruption_score"
+  ],
+  "model_B_features": [
+    "port_congestion_index",
+    "geopolitical_risk_score",
+    "container_availability_index",
+    "origin_active_event_count",
+    "weather_disruption_score",
+    "port_congestion_index_lag1",
+    "port_congestion_index_delta1",
+    "port_congestion_index_roll4_mean",
+    "port_congestion_index_roll4_max",
+    "container_availability_index_lag1",
+    "container_availability_index_delta1",
+    "container_availability_index_roll4_mean",
+    "container_availability_index_roll4_max",
+    "weather_disruption_score_lag1",
+    "weather_disruption_score_delta1",
+    "weather_disruption_score_roll4_mean",
+    "weather_disruption_score_roll4_max",
+    "geopolitical_risk_score_lag1",
+    "geopolitical_risk_score_delta1",
+    "geopolitical_risk_score_roll4_mean",
+    "geopolitical_risk_score_roll4_max"
+  ],
+  "model_B_history_signals": [
+    "port_congestion_index",
+    "container_availability_index",
+    "weather_disruption_score",
+    "geopolitical_risk_score"
+  ],
+  "baseline_only": [
+    "delay_lag1"
+  ],
+  "metadata": [
+    "split",
+    "cv_fold"
+  ],
+  "excluded": [
+    "route_status",
+    "shipping_delay_days",
+    "freight_cost_usd",
+    "carbon_emissions_tonnes",
+    "covid_supply_shock_active",
+    "russia_ukraine_war_active",
+    "events_warmup",
+    "route_id",
+    "date",
+    "target_date",
+    "next_week_shipping_delay_days"
+  ],
+  "test_start_target_date": "2024-08-11",
+  "train_embargo_days": 14
+}
