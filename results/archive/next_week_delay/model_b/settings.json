@@ -1,0 +1,69 @@
+{
+  "model": "Model B",
+  "features": [
+    "geopolitical_risk_score",
+    "port_congestion_index",
+    "weather_disruption_score",
+    "origin_active_event_risk",
+    "destination_active_event_risk",
+    "covid_supply_shock_active",
+    "russia_ukraine_war_active",
+    "port_congestion_index_lag1",
+    "port_congestion_index_delta1",
+    "port_congestion_index_roll4_mean",
+    "port_congestion_index_roll4_max",
+    "weather_disruption_score_lag1",
+    "weather_disruption_score_delta1",
+    "weather_disruption_score_roll4_mean",
+    "weather_disruption_score_roll4_max",
+    "geopolitical_risk_score_lag1",
+    "geopolitical_risk_score_delta1",
+    "geopolitical_risk_score_roll4_mean",
+    "geopolitical_risk_score_roll4_max"
+  ],
+  "n_features": 19,
+  "regressor": "LightGBM LGBMRegressor, L2 objective, fixed settings (no tuning)",
+  "model_params": {
+    "objective": "regression",
+    "n_estimators": 3,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbose": -1
+  },
+  "n_estimators_upper_limit": 2000,
+  "early_stopping_rounds": 100,
+  "chosen_n_estimators": 3,
+  "validation_slice": {
+    "fit_rows": 19950,
+    "valid_rows": 5000,
+    "valid_first_target_week": "2022-09-11",
+    "valid_last_target_week": "2024-08-04",
+    "chosen_n_estimators": 3,
+    "valid_mae_model": 2.3461236553701603,
+    "valid_mae_fit_part_mean": 2.346098846917293,
+    "valid_rmse_model": 2.895115252414971,
+    "valid_rmse_fit_part_mean": 2.895039433453048,
+    "rule": "last 20% of training target weeks; refit on all training rows"
+  },
+  "baselines": {
+    "training_mean": 6.2788348697394785,
+    "training_median": 6.26,
+    "persistence": "next week's delay = this week's delay (previous row's label, same route); available for every test row, so all baselines use all 6,250 test rows"
+  },
+  "status_rule": "Normal < 5 <= Delayed < 12 <= Disrupted (days)",
+  "test_periods": {
+    "all test weeks": "target_date >= 2024-08-11",
+    "before 2026-06-07": "target_date < 2026-06-07",
+    "last 30 weeks": "target_date >= 2026-06-07"
+  },
+  "bootstrap": "MAE(model) - MAE(training mean), 1,000 resamples of whole target weeks, seed 42"
+}

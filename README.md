@@ -43,7 +43,7 @@ pip install -r requirements.txt
 jupyter notebook                   # then open the notebooks/ folder
 ```
 
-The datasets are already in [data/](data), so there's nothing extra to download. Run the notebooks in number order (`01` → `02` → `02_1` → `02_2` → `03` → `03_2_*` → `03_3` → `03_4` → `04`). Every step's output is committed, so you can also start at any notebook.
+The active synthetic-data notebooks are in [notebooks/](notebooks): run `05_synthetic_model_a.ipynb`, then `06_model_a_tail_techniques.ipynb` and `07_synthetic_model_b.ipynb`. The source CSV is [data/synthetic/synthetic_supply_chain_disruption.csv](data/synthetic/synthetic_supply_chain_disruption.csv). Original-data notebooks and their shared helpers are preserved in [notebooks/archive_original_data/](notebooks/archive_original_data). See the [notebook guide](notebooks/README.md) for paths and workflow. Original inputs, derived tables and results are separated under `data/archive/`, `data/preprocessed/archive/` and `results/archive/`.
 
 ---
 
