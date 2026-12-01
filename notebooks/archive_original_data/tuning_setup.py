@@ -25,7 +25,7 @@ TARGET_COLUMN = "route_status"
 THRESHOLDS = np.round(np.arange(0.05, 0.951, 0.01), 2)
 
 
-def load_training_data(path="../data/preprocessed/model_ready.csv"):
+def load_training_data(path="../../data/preprocessed/archive/model_ready.csv"):
     """Training rows of model_ready.csv as (train_df, X_train, y_train). Test rows are never returned."""
     model_ready_df = pd.read_csv(path)
     model_ready_df["date"] = pd.to_datetime(model_ready_df["date"], format="%m/%d/%Y")
@@ -141,7 +141,7 @@ def cross_validated_threshold(y, out_of_fold_probabilities, folds, thresholds=TH
 
 
 def save_tuning_results(model_name, best_params, fold_scores_df, out_of_fold_probabilities, train_df,
-                        threshold, search_results_df, results_dir="../results/tuning"):
+                        threshold, search_results_df, results_dir="../../results/archive/tuning"):
     """Save one algorithm's tuning results in the shared format the consolidation notebook reads."""
     folder = os.path.join(results_dir, model_name.lower().replace(" ", "_"))
     os.makedirs(folder, exist_ok=True)

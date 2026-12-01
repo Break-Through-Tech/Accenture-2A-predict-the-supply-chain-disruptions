@@ -1,3 +1,5 @@
+> Historical reference: this document describes the original supplied dataset. Raw sources are in `data/archive/`; derived tables are in `data/preprocessed/archive/`. The active synthetic dataset is `data/synthetic/synthetic_supply_chain_disruption.csv`.
+
 # Data Comprehension
 
 There are 5 raw CSV files in `data/`. They are merged into one file (see the Data Merge Summary below), and the model is trained on a smaller version of that merged file (see Files Used for Modeling at the end).
@@ -15,7 +17,7 @@ There are 5 raw CSV files in `data/`. They are merged into one file (see the Dat
 
 ## Data Merge Summary (TL;DR)
 
-Full details are in `notebooks/01_data_preparation.ipynb`. The result is saved to `data/preprocessed/supply_chain_disruption.csv` (31,300 rows, 48 columns).
+Full details are in `notebooks/archive_original_data/01_data_preparation.ipynb`. The result is saved to `data/preprocessed/archive/supply_chain_disruption.csv` (31,300 rows, 48 columns).
 
 **Base file:** `weekly_route_operations.csv`. This is the starting table for the merge, not the final output. Every other file is joined onto it, so the merged file keeps one row per route per week.
 
@@ -35,14 +37,14 @@ Full details are in `notebooks/01_data_preparation.ipynb`. The result is saved t
     - **Major shocks:** COVID (all routes) and the Russia-Ukraine war (routes to or from Europe) became 0/1 flags. The Red Sea crisis was dropped (Middle East).
     - **Warm-up:** the first 52 weeks are flagged with `events_warmup`, because events that started before 2015 are missing from the file.
 
-**For modeling:** don't use a week's event features or `shipping_delay_days` to predict that same week's `route_status`. Use week *t* to predict week *t+1* (The previous week of the desired week you want to predict). `notebooks/04_forward_prediction_comparison.ipynb` tests this directly. With a chronological split, the current features, with or without lag and rolling features, score at the no-skill level for next week's status. The models in 03 are therefore same-week classifiers.
+**For modeling:** don't use a week's event features or `shipping_delay_days` to predict that same week's `route_status`. Use week *t* to predict week *t+1* (The previous week of the desired week you want to predict). `notebooks/archive_original_data/04_forward_prediction_comparison.ipynb` tests this directly. With a chronological split, the current features, with or without lag and rolling features, score at the no-skill level for next week's status. The models in 03 are therefore same-week classifiers.
 
 ## Files Used for Modeling
 
 | File | Made by | Contents |
 |---|---|---|
-| `data/preprocessed/supply_chain_disruption.csv` | `01_data_preparation` | All the merged data (31,300 rows, 48 columns). |
-| `data/preprocessed/model_ready.csv` | `02_2_feature_selection` | **What the models train on.** Same rows, cut to 11 columns. |
+| `data/preprocessed/archive/supply_chain_disruption.csv` | `01_data_preparation` | All the merged data (31,300 rows, 48 columns). |
+| `data/preprocessed/archive/model_ready.csv` | `02_2_feature_selection` | **What the models train on.** Same rows, cut to 11 columns. |
 
 `model_ready.csv` columns:
 - **IDs:** `date`, `route_id`

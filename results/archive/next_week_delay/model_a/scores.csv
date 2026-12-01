@@ -1,0 +1,187 @@
+model,period,family,predictor,metric,value
+Model A,all test weeks,regression,Model A,mae,2.610769307611059
+Model A,all test weeks,regression,Training mean,mae,2.6105840228296597
+Model A,all test weeks,regression,Training median,mae,2.6122961599999996
+Model A,all test weeks,regression,Persistence (this week's delay),mae,3.5027825600000004
+Model A,before 2026-06-07,regression,Model A,mae,2.3253295612991116
+Model A,before 2026-06-07,regression,Training mean,mae,2.3253212246809407
+Model A,before 2026-06-07,regression,Training median,mae,2.324962105263158
+Model A,before 2026-06-07,regression,Persistence (this week's delay),mae,3.2468421052631578
+Model A,last 30 weeks,regression,Model A,mae,3.5146618375988927
+Model A,last 30 weeks,regression,Training mean,mae,3.5139162169672686
+Model A,last 30 weeks,regression,Training median,mae,3.522187333333333
+Model A,last 30 weeks,regression,Persistence (this week's delay),mae,4.313260666666666
+Model A,all test weeks,regression,Model A,rmse,3.2833617301970275
+Model A,all test weeks,regression,Training mean,rmse,3.283098798000442
+Model A,all test weeks,regression,Training median,rmse,3.2861420820895737
+Model A,all test weeks,regression,Persistence (this week's delay),rmse,4.419186049009478
+Model A,before 2026-06-07,regression,Model A,rmse,2.8681852514852717
+Model A,before 2026-06-07,regression,Training mean,rmse,2.868197290272218
+Model A,before 2026-06-07,regression,Training median,rmse,2.8682799577080114
+Model A,before 2026-06-07,regression,Persistence (this week's delay),rmse,4.071805356737708
+Model A,last 30 weeks,regression,Model A,rmse,4.343738025079809
+Model A,last 30 weeks,regression,Training mean,rmse,4.342884692483128
+Model A,last 30 weeks,regression,Training median,rmse,4.352292043509949
+Model A,last 30 weeks,regression,Persistence (this week's delay),rmse,5.3730462339657326
+Model A,all test weeks,regression,Model A,r2,-0.026028635735136918
+Model A,all test weeks,regression,Training mean,r2,-0.025864313200328226
+Model A,all test weeks,regression,Training median,r2,-0.02776705430496107
+Model A,all test weeks,regression,Persistence (this week's delay),r2,-0.8586884052960173
+Model A,before 2026-06-07,regression,Model A,r2,7.172028189228463e-06
+Model A,before 2026-06-07,regression,Training mean,r2,-1.222635902298208e-06
+Model A,before 2026-06-07,regression,Training median,r2,-5.886771385532619e-05
+Model A,before 2026-06-07,regression,Persistence (this week's delay),r2,-1.0153779718751053
+Model A,last 30 weeks,regression,Model A,r2,-0.3300300282507409
+Model A,last 30 weeks,regression,Training mean,r2,-0.32950750756041214
+Model A,last 30 weeks,regression,Training median,r2,-0.3352735782227152
+Model A,last 30 weeks,regression,Persistence (this week's delay),r2,-1.0350512558921388
+Model A,all test weeks,regression,Model A,mae_disrupted_weeks,7.4427534430695514
+Model A,all test weeks,regression,Training mean,mae_disrupted_weeks,7.441554312318569
+Model A,all test weeks,regression,Training median,mae_disrupted_weeks,7.460389182058048
+Model A,all test weeks,regression,Persistence (this week's delay),mae_disrupted_weeks,6.169889182058047
+Model A,before 2026-06-07,regression,Model A,mae_disrupted_weeks,6.98467473028323
+Model A,before 2026-06-07,regression,Training mean,mae_disrupted_weeks,6.984532477199298
+Model A,before 2026-06-07,regression,Training median,mae_disrupted_weeks,7.003367346938776
+Model A,before 2026-06-07,regression,Persistence (this week's delay),mae_disrupted_weeks,7.023061224489796
+Model A,last 30 weeks,regression,Model A,mae_disrupted_weeks,7.602510431870473
+Model A,last 30 weeks,regression,Training mean,mae_disrupted_weeks,7.6009427103316956
+Model A,last 30 weeks,regression,Training median,mae_disrupted_weeks,7.619777580071175
+Model A,last 30 weeks,regression,Persistence (this week's delay),mae_disrupted_weeks,5.872341637010677
+Model A,all test weeks,status,Model A,macro_f1,0.2593678722710981
+Model A,all test weeks,status,Training mean,macro_f1,0.2593678722710981
+Model A,all test weeks,status,Training median,macro_f1,0.2593678722710981
+Model A,all test weeks,status,Persistence (this week's delay),macro_f1,0.3694038145721997
+Model A,all test weeks,status,Random guess,macro_f1,0.3333333333333333
+Model A,before 2026-06-07,status,Model A,macro_f1,0.2604233483001924
+Model A,before 2026-06-07,status,Training mean,macro_f1,0.2604233483001924
+Model A,before 2026-06-07,status,Training median,macro_f1,0.2604233483001924
+Model A,before 2026-06-07,status,Persistence (this week's delay),macro_f1,0.3460434090513025
+Model A,before 2026-06-07,status,Random guess,macro_f1,0.3333333333333333
+Model A,last 30 weeks,status,Model A,macro_f1,0.25598904859685145
+Model A,last 30 weeks,status,Training mean,macro_f1,0.25598904859685145
+Model A,last 30 weeks,status,Training median,macro_f1,0.25598904859685145
+Model A,last 30 weeks,status,Persistence (this week's delay),macro_f1,0.3248350438280902
+Model A,last 30 weeks,status,Random guess,macro_f1,0.3333333333333333
+Model A,all test weeks,status,Model A,f1_normal,0.0
+Model A,all test weeks,status,Training mean,f1_normal,0.0
+Model A,all test weeks,status,Training median,f1_normal,0.0
+Model A,all test weeks,status,Persistence (this week's delay),f1_normal,0.3138705416116248
+Model A,before 2026-06-07,status,Model A,f1_normal,0.0
+Model A,before 2026-06-07,status,Training mean,f1_normal,0.0
+Model A,before 2026-06-07,status,Training median,f1_normal,0.0
+Model A,before 2026-06-07,status,Persistence (this week's delay),f1_normal,0.34009360374414976
+Model A,last 30 weeks,status,Model A,f1_normal,0.0
+Model A,last 30 weeks,status,Training mean,f1_normal,0.0
+Model A,last 30 weeks,status,Training median,f1_normal,0.0
+Model A,last 30 weeks,status,Persistence (this week's delay),f1_normal,0.16896551724137931
+Model A,all test weeks,status,Model A,f1_delayed,0.7781036168132942
+Model A,all test weeks,status,Training mean,f1_delayed,0.7781036168132942
+Model A,all test weeks,status,Training median,f1_delayed,0.7781036168132942
+Model A,all test weeks,status,Persistence (this week's delay),f1_delayed,0.6394677378860155
+Model A,before 2026-06-07,status,Model A,f1_delayed,0.7812700449005773
+Model A,before 2026-06-07,status,Training mean,f1_delayed,0.7812700449005773
+Model A,before 2026-06-07,status,Training median,f1_delayed,0.7812700449005773
+Model A,before 2026-06-07,status,Persistence (this week's delay),f1_delayed,0.6475315729047072
+Model A,last 30 weeks,status,Model A,f1_delayed,0.7679671457905544
+Model A,last 30 weeks,status,Training mean,f1_delayed,0.7679671457905544
+Model A,last 30 weeks,status,Training median,f1_delayed,0.7679671457905544
+Model A,last 30 weeks,status,Persistence (this week's delay),f1_delayed,0.6131621187800963
+Model A,all test weeks,status,Model A,f1_disrupted,0.0
+Model A,all test weeks,status,Training mean,f1_disrupted,0.0
+Model A,all test weeks,status,Training median,f1_disrupted,0.0
+Model A,all test weeks,status,Persistence (this week's delay),f1_disrupted,0.1548731642189586
+Model A,all test weeks,status,Random guess,f1_disrupted,0.06064
+Model A,before 2026-06-07,status,Model A,f1_disrupted,0.0
+Model A,before 2026-06-07,status,Training mean,f1_disrupted,0.0
+Model A,before 2026-06-07,status,Training median,f1_disrupted,0.0
+Model A,before 2026-06-07,status,Persistence (this week's delay),f1_disrupted,0.050505050505050504
+Model A,before 2026-06-07,status,Random guess,f1_disrupted,0.02063157894736842
+Model A,last 30 weeks,status,Model A,f1_disrupted,0.0
+Model A,last 30 weeks,status,Training mean,f1_disrupted,0.0
+Model A,last 30 weeks,status,Training median,f1_disrupted,0.0
+Model A,last 30 weeks,status,Persistence (this week's delay),f1_disrupted,0.19237749546279492
+Model A,last 30 weeks,status,Random guess,f1_disrupted,0.18733333333333332
+Model A,all test weeks,status,Model A,disrupted_precision,0.0
+Model A,all test weeks,status,Training mean,disrupted_precision,0.0
+Model A,all test weeks,status,Training median,disrupted_precision,0.0
+Model A,all test weeks,status,Persistence (this week's delay),disrupted_precision,0.15675675675675677
+Model A,all test weeks,status,Random guess,disrupted_precision,0.06064
+Model A,before 2026-06-07,status,Model A,disrupted_precision,0.0
+Model A,before 2026-06-07,status,Training mean,disrupted_precision,0.0
+Model A,before 2026-06-07,status,Training median,disrupted_precision,0.0
+Model A,before 2026-06-07,status,Persistence (this week's delay),disrupted_precision,0.05
+Model A,before 2026-06-07,status,Random guess,disrupted_precision,0.02063157894736842
+Model A,last 30 weeks,status,Model A,disrupted_precision,0.0
+Model A,last 30 weeks,status,Training mean,disrupted_precision,0.0
+Model A,last 30 weeks,status,Training median,disrupted_precision,0.0
+Model A,last 30 weeks,status,Persistence (this week's delay),disrupted_precision,0.1962962962962963
+Model A,last 30 weeks,status,Random guess,disrupted_precision,0.18733333333333332
+Model A,all test weeks,status,Model A,disrupted_recall,0.0
+Model A,all test weeks,status,Training mean,disrupted_recall,0.0
+Model A,all test weeks,status,Training median,disrupted_recall,0.0
+Model A,all test weeks,status,Persistence (this week's delay),disrupted_recall,0.15303430079155672
+Model A,all test weeks,status,Random guess,disrupted_recall,0.06064
+Model A,before 2026-06-07,status,Model A,disrupted_recall,0.0
+Model A,before 2026-06-07,status,Training mean,disrupted_recall,0.0
+Model A,before 2026-06-07,status,Training median,disrupted_recall,0.0
+Model A,before 2026-06-07,status,Persistence (this week's delay),disrupted_recall,0.05102040816326531
+Model A,before 2026-06-07,status,Random guess,disrupted_recall,0.02063157894736842
+Model A,last 30 weeks,status,Model A,disrupted_recall,0.0
+Model A,last 30 weeks,status,Training mean,disrupted_recall,0.0
+Model A,last 30 weeks,status,Training median,disrupted_recall,0.0
+Model A,last 30 weeks,status,Persistence (this week's delay),disrupted_recall,0.18861209964412812
+Model A,last 30 weeks,status,Random guess,disrupted_recall,0.18733333333333332
+Model A,all test weeks,status,Model A,disrupted_pr_auc,0.0585144901485202
+Model A,all test weeks,status,Training mean,disrupted_pr_auc,0.06064
+Model A,all test weeks,status,Training median,disrupted_pr_auc,0.06064
+Model A,all test weeks,status,Persistence (this week's delay),disrupted_pr_auc,0.09607434698769315
+Model A,all test weeks,status,Random guess,disrupted_pr_auc,0.06064
+Model A,before 2026-06-07,status,Model A,disrupted_pr_auc,0.021103588889660376
+Model A,before 2026-06-07,status,Training mean,disrupted_pr_auc,0.02063157894736842
+Model A,before 2026-06-07,status,Training median,disrupted_pr_auc,0.02063157894736842
+Model A,before 2026-06-07,status,Persistence (this week's delay),disrupted_pr_auc,0.027146455083885798
+Model A,before 2026-06-07,status,Random guess,disrupted_pr_auc,0.02063157894736842
+Model A,last 30 weeks,status,Model A,disrupted_pr_auc,0.18766134853227734
+Model A,last 30 weeks,status,Training mean,disrupted_pr_auc,0.18733333333333332
+Model A,last 30 weeks,status,Training median,disrupted_pr_auc,0.18733333333333332
+Model A,last 30 weeks,status,Persistence (this week's delay),disrupted_pr_auc,0.18903957962308182
+Model A,last 30 weeks,status,Random guess,disrupted_pr_auc,0.18733333333333332
+Model A,all test weeks,status,Model A,disrupted_rate,0.06064
+Model A,all test weeks,status,Training mean,disrupted_rate,0.06064
+Model A,all test weeks,status,Training median,disrupted_rate,0.06064
+Model A,all test weeks,status,Persistence (this week's delay),disrupted_rate,0.06064
+Model A,all test weeks,status,Random guess,disrupted_rate,0.06064
+Model A,before 2026-06-07,status,Model A,disrupted_rate,0.02063157894736842
+Model A,before 2026-06-07,status,Training mean,disrupted_rate,0.02063157894736842
+Model A,before 2026-06-07,status,Training median,disrupted_rate,0.02063157894736842
+Model A,before 2026-06-07,status,Persistence (this week's delay),disrupted_rate,0.02063157894736842
+Model A,before 2026-06-07,status,Random guess,disrupted_rate,0.02063157894736842
+Model A,last 30 weeks,status,Model A,disrupted_rate,0.18733333333333332
+Model A,last 30 weeks,status,Training mean,disrupted_rate,0.18733333333333332
+Model A,last 30 weeks,status,Training median,disrupted_rate,0.18733333333333332
+Model A,last 30 weeks,status,Persistence (this week's delay),disrupted_rate,0.18733333333333332
+Model A,last 30 weeks,status,Random guess,disrupted_rate,0.18733333333333332
+Model A,all test weeks,status,Model A,predicted_disrupted_rows,0.0
+Model A,all test weeks,status,Training mean,predicted_disrupted_rows,0.0
+Model A,all test weeks,status,Training median,predicted_disrupted_rows,0.0
+Model A,all test weeks,status,Persistence (this week's delay),predicted_disrupted_rows,370.0
+Model A,before 2026-06-07,status,Model A,predicted_disrupted_rows,0.0
+Model A,before 2026-06-07,status,Training mean,predicted_disrupted_rows,0.0
+Model A,before 2026-06-07,status,Training median,predicted_disrupted_rows,0.0
+Model A,before 2026-06-07,status,Persistence (this week's delay),predicted_disrupted_rows,100.0
+Model A,last 30 weeks,status,Model A,predicted_disrupted_rows,0.0
+Model A,last 30 weeks,status,Training mean,predicted_disrupted_rows,0.0
+Model A,last 30 weeks,status,Training median,predicted_disrupted_rows,0.0
+Model A,last 30 weeks,status,Persistence (this week's delay),predicted_disrupted_rows,270.0
+Model A,all test weeks,bootstrap,Model A - Training mean,target weeks,125.0
+Model A,before 2026-06-07,bootstrap,Model A - Training mean,target weeks,95.0
+Model A,last 30 weeks,bootstrap,Model A - Training mean,target weeks,30.0
+Model A,all test weeks,bootstrap,Model A - Training mean,MAE difference,0.00018528478139945292
+Model A,before 2026-06-07,bootstrap,Model A - Training mean,MAE difference,8.336618170901033e-06
+Model A,last 30 weeks,bootstrap,Model A - Training mean,MAE difference,0.0007456206316240888
+Model A,all test weeks,bootstrap,Model A - Training mean,95% interval low,6.618890763084346e-05
+Model A,before 2026-06-07,bootstrap,Model A - Training mean,95% interval low,-7.845505282806888e-05
+Model A,last 30 weeks,bootstrap,Model A - Training mean,95% interval low,0.00039528177923331593
+Model A,all test weeks,bootstrap,Model A - Training mean,95% interval high,0.0003118801503977738
+Model A,before 2026-06-07,bootstrap,Model A - Training mean,95% interval high,0.00010846865295429059
+Model A,last 30 weeks,bootstrap,Model A - Training mean,95% interval high,0.0011024591389973012
