@@ -93,21 +93,23 @@ If your distro's `python3` is 3.14+, install 3.12 (e.g. `sudo apt install python
 
 With the venv active, run `jupyter notebook` from the repo root and open the `notebooks/` folder. In VS Code, open the repo folder, install the Python and Jupyter extensions, and select the `.venv` kernel.
 
-Notebooks use relative paths (`../data/...`), so run them from inside `notebooks/`.
+### Active synthetic-data workflow
 
-| Notebook | Purpose | Output |
-|----------|---------|--------|
-| `01_data_preparation` | Clean and merge raw CSVs | `data/preprocessed/supply_chain_disruption.csv` |
-| `02_exploratory_analysis` | EDA | — |
-| `02_1_correlation_tests` | Feature/target correlation checks | — |
-| `02_2_feature_selection` | Feature selection, train/test split | `data/preprocessed/model_ready.csv` |
-| `03_baseline_model_testing` | Compare 5 models with stratified 5-fold CV | `results/baseline/<model>/` |
-| `03_2_baseline_model_tuning_*` | Tune each model (any order); uses `tuning_setup.py` | `results/tuning/<model>/` |
-| `03_3_confusion_matrices` | Confusion matrices for all 10 models (untuned + tuned), loaded from `results/` | — |
-| `03_4_disruption_threshold_recall` | Lower Disrupted thresholds for higher recall, from saved results | — |
-| `04_forward_prediction_comparison` | Week *t* → week *t+1* forecasting test: chronological split, CatBoost and LightGBM, with and without lag/rolling features | `results/forward_prediction/` |
+Run these notebooks with the kernel working directory set to `notebooks/`:
 
-All outputs are committed, so you can start at any notebook. The tuning notebooks are slow and overwrite `results/tuning/` when run.
+| Notebook | Purpose | Input / output |
+|----------|---------|----------------|
+| `05_synthetic_model_a.ipynb` | Forward correlations, feature selection and Model A | Reads `data/synthetic/synthetic_supply_chain_disruption.csv`; writes `data/preprocessed/synthetic_model_ready.csv` and `results/synthetic_model_a/` |
+| `06_model_a_tail_techniques.ipynb` | Model A tail-focused comparisons | Reads the synthetic model-ready table and Model A feature lists; writes `results/model_a_tail_techniques/` |
+| `07_synthetic_model_b.ipynb` | Model B with historical information | Reads the synthetic data/model-ready table and Model A feature lists; writes `results/synthetic_model_b/` |
+
+The CSV at the repository root has moved to `data/synthetic/synthetic_supply_chain_disruption.csv`. Synthetic notebook readers use `../data/synthetic/synthetic_supply_chain_disruption.csv` from `notebooks/`.
+
+### Archived original-data workflow
+
+The original preparation, EDA, classification/tuning, IID, forward-prediction, delay A/B, policy and coefficient-audit notebooks are in `notebooks/archive_original_data/`. Their `tuning_setup.py` and `next_week_setup.py` helpers are in that same folder. See [the archive guide](notebooks/archive_original_data/README.md) for the notebook inventory.
+
+Run archived notebooks with the kernel working directory set to `notebooks/archive_original_data/`; their paths now use `../../data/` and `../../results/`. Their original sources are under `data/archive/`, derived tables under `data/preprocessed/archive/`, and results under `results/archive/`. Running archived preparation/tuning notebooks can overwrite those historical outputs; saved notebook outputs were preserved during organization.
 
 To come back later, `cd` into the repo, activate the venv (`source .venv/bin/activate` or `.venv\Scripts\Activate.ps1`), and run `jupyter notebook`. After a `git pull`, rerun `pip install -r requirements.txt` in case dependencies changed.
 
@@ -116,7 +118,7 @@ To come back later, `cd` into the repo, activate the venv (`source .venv/bin/act
 | Problem | OS | Fix |
 |---------|----|-----|
 | `ModuleNotFoundError` | All | The venv isn't active, or the notebook kernel isn't `.venv` |
-| `FileNotFoundError: ../data/...` or `No module named 'tuning_setup'` | All | Run the notebook from inside `notebooks/` |
+| `FileNotFoundError: ../data/...` or `No module named 'tuning_setup'` | All | Use `notebooks/` for active notebooks or `notebooks/archive_original_data/` for archived notebooks |
 | CatBoost won't install | All | Use Python 3.12 or 3.13 and recreate `.venv` |
 | `Library not loaded: @rpath/libomp.dylib` | macOS | `brew install libomp`, then restart the kernel |
 | `python3.12: command not found` | macOS | Run `brew install python@3.12`, or use whichever `python3.x` (3.11–3.13) you have |

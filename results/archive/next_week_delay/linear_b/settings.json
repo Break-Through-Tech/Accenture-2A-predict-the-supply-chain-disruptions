@@ -1,0 +1,141 @@
+{
+  "model": "Linear B",
+  "features": [
+    "geopolitical_risk_score",
+    "port_congestion_index",
+    "weather_disruption_score",
+    "origin_active_event_risk",
+    "destination_active_event_risk",
+    "covid_supply_shock_active",
+    "russia_ukraine_war_active",
+    "port_congestion_index_lag1",
+    "port_congestion_index_delta1",
+    "port_congestion_index_roll4_mean",
+    "port_congestion_index_roll4_max",
+    "weather_disruption_score_lag1",
+    "weather_disruption_score_delta1",
+    "weather_disruption_score_roll4_mean",
+    "weather_disruption_score_roll4_max",
+    "geopolitical_risk_score_lag1",
+    "geopolitical_risk_score_delta1",
+    "geopolitical_risk_score_roll4_mean",
+    "geopolitical_risk_score_roll4_max"
+  ],
+  "n_features": 19,
+  "regressor": "scikit-learn Pipeline: StandardScaler (fit on training rows only) + LinearRegression (OLS); test_predictions.csv holds the OLS predictions",
+  "ridge": {
+    "predictor_name_in_scores": "Linear B (Ridge)",
+    "pipeline": "StandardScaler + Ridge(alpha)",
+    "alpha_grid": [
+      0.01,
+      0.03162277660168379,
+      0.1,
+      0.31622776601683794,
+      1.0,
+      3.1622776601683795,
+      10.0,
+      31.622776601683793,
+      100.0,
+      316.22776601683796,
+      1000.0,
+      3162.2776601683795,
+      10000.0,
+      31622.776601683792,
+      100000.0,
+      316227.7660168379,
+      1000000.0,
+      3162277.6601683795,
+      10000000.0
+    ],
+    "chosen_alpha": 10000000.0,
+    "rule": "alpha with the lowest validation RMSE (scaler + Ridge fit on the first 80% of training target weeks), then refit on all training rows"
+  },
+  "validation_slice": {
+    "fit_rows": 19950,
+    "valid_rows": 5000,
+    "valid_first_target_week": "2022-09-11",
+    "valid_last_target_week": "2024-08-04",
+    "valid_rmse_ols": 2.8980418043523573,
+    "valid_rmse_ridge": 2.8950421171421157,
+    "valid_rmse_fit_part_mean": 2.895039433453048,
+    "valid_mae_ols": 2.3474702956938103,
+    "valid_mae_ridge": 2.346099078121962,
+    "valid_mae_fit_part_mean": 2.346098846917293,
+    "rule": "last 20% of training target weeks (same slice as the 05 notebooks)"
+  },
+  "ols_intercept": 6.2788348697394785,
+  "ols_standardized_coefficients": {
+    "geopolitical_risk_score": 0.031084856199196043,
+    "port_congestion_index": 0.012628059877552483,
+    "weather_disruption_score": 0.001416514311583587,
+    "origin_active_event_risk": -0.03922575040590759,
+    "destination_active_event_risk": 0.0015407173251195075,
+    "covid_supply_shock_active": -0.00701877808573602,
+    "russia_ukraine_war_active": -0.021368318367724994,
+    "port_congestion_index_lag1": 0.013036039679760334,
+    "port_congestion_index_delta1": -0.0002904686529601301,
+    "port_congestion_index_roll4_mean": -0.0220850008122065,
+    "port_congestion_index_roll4_max": 0.0465146313923055,
+    "weather_disruption_score_lag1": -0.008129149459670098,
+    "weather_disruption_score_delta1": 0.006755003386932181,
+    "weather_disruption_score_roll4_mean": -0.00760692534873781,
+    "weather_disruption_score_roll4_max": 0.00403921839005241,
+    "geopolitical_risk_score_lag1": 0.021216263942889647,
+    "geopolitical_risk_score_delta1": 0.006975194726706311,
+    "geopolitical_risk_score_roll4_mean": -0.01921074325197664,
+    "geopolitical_risk_score_roll4_max": -0.043392323780701486
+  },
+  "ridge_standardized_coefficients": {
+    "geopolitical_risk_score": 2.9551909949326147e-05,
+    "port_congestion_index": 4.403313598733183e-05,
+    "weather_disruption_score": 1.2617890898977987e-05,
+    "origin_active_event_risk": -9.527453932119286e-05,
+    "destination_active_event_risk": -6.0435896423047825e-05,
+    "covid_supply_shock_active": -7.695742808104997e-06,
+    "russia_ukraine_war_active": -5.540642228681834e-05,
+    "port_congestion_index_lag1": 4.6879353031880553e-05,
+    "port_congestion_index_delta1": -2.0194379065124564e-06,
+    "port_congestion_index_roll4_mean": 5.966188088267542e-05,
+    "port_congestion_index_roll4_max": 9.790860754623714e-05,
+    "weather_disruption_score_lag1": -3.7161709118522974e-05,
+    "weather_disruption_score_delta1": 3.522572173782524e-05,
+    "weather_disruption_score_roll4_mean": -1.7152536165269356e-05,
+    "weather_disruption_score_roll4_max": -8.561706903538149e-06,
+    "geopolitical_risk_score_lag1": -2.035323474354977e-05,
+    "geopolitical_risk_score_delta1": 3.528873161096048e-05,
+    "geopolitical_risk_score_roll4_mean": -5.5996478242878246e-05,
+    "geopolitical_risk_score_roll4_max": -9.418172016494814e-05
+  },
+  "baselines": {
+    "training_mean": 6.2788348697394785,
+    "training_median": 6.26,
+    "persistence": "next week's delay = this week's delay (previous row's label, same route); available for every test row, so all baselines use all 6,250 test rows"
+  },
+  "status_rule": "Normal < 5 <= Delayed < 12 <= Disrupted (days)",
+  "test_periods": {
+    "all test weeks": "target_date >= 2024-08-11",
+    "before 2026-06-07": "target_date < 2026-06-07",
+    "last 30 weeks": "target_date >= 2026-06-07"
+  },
+  "bootstrap": "MAE(OLS) - MAE(training mean), 1,000 resamples of whole target weeks, seed 42",
+  "bootstrap_ridge": {
+    "all test weeks": {
+      "target weeks": 125,
+      "MAE difference": 1.9098714633791758e-05,
+      "95% interval low": 1.0399023536374443e-05,
+      "95% interval high": 2.7895200976330667e-05
+    },
+    "before 2026-06-07": {
+      "target weeks": 95,
+      "MAE difference": 1.1193960842703632e-06,
+      "95% interval low": -6.459203676805421e-06,
+      "95% interval high": 8.182143722641692e-06
+    },
+    "last 30 weeks": {
+      "target weeks": 30,
+      "MAE difference": 7.603322337601526e-05,
+      "95% interval low": 5.9499502821881836e-05,
+      "95% interval high": 9.189646863730255e-05
+    }
+  }
+}
