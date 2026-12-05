@@ -1,0 +1,44 @@
+{
+  "model": "CatBoostRegressor",
+  "label": "shipping_delay_days",
+  "features": [
+    "geopolitical_risk_score",
+    "port_congestion_index",
+    "weather_disruption_score",
+    "origin_active_event_risk",
+    "destination_active_event_risk",
+    "covid_supply_shock_active",
+    "russia_ukraine_war_active"
+  ],
+  "params": {
+    "bagging_temperature": 0.07455064367977082,
+    "border_count": 128,
+    "depth": 3,
+    "iterations": 1352,
+    "l2_leaf_reg": 1.9657448966046123,
+    "learning_rate": 0.010189592979395137,
+    "random_strength": 4.274869455295218
+  },
+  "fixed_params": {
+    "loss_function": "RMSE",
+    "random_seed": 42
+  },
+  "search": {
+    "n_iter": 60,
+    "folds": 5,
+    "selected_by": "mean held-out MAE",
+    "seconds": 195
+  },
+  "status_rule": {
+    "normal_cutoff": 5,
+    "disrupted_cutoff": 12
+  },
+  "tuned_disrupted_cutoff": {
+    "normal_cutoff": 5.0,
+    "disrupted_cutoff": 10.1
+  },
+  "tuned_both_cutoffs": {
+    "normal_cutoff": 5.3,
+    "disrupted_cutoff": 10.1
+  }
+}
