@@ -1,6 +1,6 @@
 # Data directory
 
-- `synthetic/synthetic_supply_chain_disruption.csv`: current synthetic source dataset.
+- `synthetic/synthetic_supply_chain_disruption.csv`: current synthetic source dataset (a controlled proof of concept). Its assumptions are documented in [synthetic/README.md](synthetic/README.md).
 - `preprocessed/synthetic_model_ready.csv`: current derived synthetic modeling table.
 - `archive/`: original supplied source files and spreadsheet, retained unchanged.
 - `preprocessed/archive/`: original-data merged and modeling outputs.

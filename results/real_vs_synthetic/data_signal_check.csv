@@ -1,0 +1,11 @@
+,Real data,Synthetic data
+"delay carries over (autocorrelation, lag 1)",0.002657043974856773,0.5565559052878845
+"delay carries over (autocorrelation, lag 4)",-0.0010530544651594221,0.2529136656077059
+port_congestion_index: corr with THIS week's delay,0.3904751490547416,0.565807388822112
+port_congestion_index: corr with NEXT week's delay,0.005704037071634105,0.45214693693371383
+container_availability_index: corr with THIS week's delay,-0.49779968589120155,-0.5146606525318081
+container_availability_index: corr with NEXT week's delay,-0.005004954534725922,-0.4099216484668917
+geopolitical_risk_score: corr with THIS week's delay,0.49779878032860386,0.2815530560325498
+geopolitical_risk_score: corr with NEXT week's delay,0.005004277444989275,0.22556269568706852
+weather_disruption_score: corr with THIS week's delay,0.3491419681875366,0.15542194349394184
+weather_disruption_score: corr with NEXT week's delay,0.0007363886702101337,0.05261809104882085
