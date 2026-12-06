@@ -7,10 +7,13 @@ Keep new synthetic-data notebooks directly in this directory. Run with the kerne
 1. `05_synthetic_model_a.ipynb`: current-condition model, forward correlations and feature selection.
 2. `06_model_a_tail_techniques.ipynb`: Model A tail-focused comparisons.
 3. `07_synthetic_model_b.ipynb`: historical feature extensions and comparisons against A.
+4. `08_real_vs_synthetic_comparison.ipynb`: **start here for the final results.** Scores the saved test predictions of both datasets with the same rules, in three layers (regression, classification, intervention cost), and builds the headline comparison. Nothing is retrained. Run 05 and 07 first (and the archived 05/06 for the real data); their saved predictions are already in `results/`.
 
 Raw synthetic CSV: `../data/synthetic/synthetic_supply_chain_disruption.csv`.
 Derived model-ready CSV: `../data/preprocessed/synthetic_model_ready.csv`.
-Saved synthetic results stay under `../results/synthetic_model_a/`, `../results/model_a_tail_techniques/`, and `../results/synthetic_model_b/`.
+Saved synthetic results stay under `../results/synthetic_model_a/`, `../results/model_a_tail_techniques/`, and `../results/synthetic_model_b/`. The comparison is saved under `../results/real_vs_synthetic/`.
+
+`00_project_rework.ipynb` summarizes the real-data finding (next-week delay is not predictable from the provided data).
 
 ## Archived experiment: original supplied data
 
