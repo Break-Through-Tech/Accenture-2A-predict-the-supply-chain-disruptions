@@ -1,0 +1,51 @@
+{
+  "version": "educational-statistical-candidate-v2",
+  "seed": 101,
+  "start_date": "2015-01-04",
+  "weeks": 626,
+  "routes": 50,
+  "burn_in_weeks": 104,
+  "target_status_proportions": {"Normal": 0.64, "Delayed": 0.328, "Disrupted": 0.032},
+  "review_tolerances_registered_before_generation": {
+    "global_absolute_percentage_points": {"Normal": 2.0, "Delayed": 2.0, "Disrupted": 0.8},
+    "annual_absolute_percentage_points": {"Normal": 5.0, "Delayed": 5.0, "Disrupted": 1.5},
+    "final_30_disruption_rate_ratio_max": 1.5,
+    "policy": "Report all misses; never reroll, relabel or adjust individual years. Descriptive design checks, not statistical significance tests."
+  },
+  "provenance": {
+    "requested_marginals_and_scale": "educational benchmark design",
+    "status_cutoffs": "advisor business rule: Normal <5, Delayed 5<=d<12, Disrupted >=12 after rounding",
+    "all_other_parameters": "hypotheses, not empirical estimates or national statistics",
+    "calibration": "Analytic stationary Gaussian finite-route mixture; no observed source values, simulated outcomes, annual ranks, forecasts or test scores used"
+  },
+  "zero_delay_probability": 0.04,
+  "delay_cap_days": 21,
+  "delay_rounding_decimals": 2,
+  "variance_shares": {"route_bias": 0.04, "route_state": 0.44, "terminal_state": 0.20, "regional_risk": 0.16, "weather": 0.06, "weekly_innovation": 0.10},
+  "ar_phi": {"route_state": 0.82, "terminal_state": 0.75, "regional_risk": 0.78, "weather": 0.45, "global_demand": 0.65, "prices": 0.85},
+  "observations": {
+    "measurement_sd_points": 12,
+    "congestion_center": 50, "congestion_loading": 17,
+    "container_center": 70, "container_loading": -13,
+    "operational_route_loading": 0.8, "operational_terminal_loading": 0.6,
+    "risk_center": 40, "risk_loading": 18,
+    "weather_center": 30, "weather_loading": 15,
+    "event_activation_threshold": 0.75, "event_severity_base": 20, "event_severity_loading": 40
+  },
+  "economics": {
+    "representative_shipment_tonnes": 20,
+    "mode_base_volume_tonnes": {"Sea": 8000, "Air": 400, "Road": 2000, "Rail": 6000},
+    "volume_route_multiplier_range": [0.7, 1.3],
+    "volume_global_loading": 0.12, "volume_innovation_sd": 0.15,
+    "volume_terminal_loading": -0.08, "volume_risk_loading": -0.08, "volume_weather_loading": -0.04,
+    "mode_freight_usd_per_tonne_km": {"Sea": 0.012, "Air": 0.9, "Road": 0.10, "Rail": 0.035},
+    "freight_fuel_loading": 0.4, "freight_stress_loading": 0.10,
+    "mode_emission_g_co2e_per_tonne_km": {"Sea": 10, "Air": 600, "Road": 90, "Rail": 25},
+    "price_means": {"oil_usd_per_barrel": 70, "natural_gas_price": 3, "steel_price": 600, "wheat_price": 220, "copper_price": 7000},
+    "price_log_sd": 0.10, "price_global_loading": 0.3,
+    "commodity_stress_center": 35, "commodity_stress_global_loading": 12
+  },
+  "chronological_diagnostic_partitions": {"fit_target_weeks": 399, "validation_target_weeks": 100, "test_target_weeks": 125},
+  "scenario": "stationary educational reference; no date-triggered shock, seasonality, treatment or historical pandemic/war reconstruction",
+  "scope": "Statistical simulation, not physical queue/capacity/cargo conservation model. Original schema retained. Forecast export and training deferred."
+}

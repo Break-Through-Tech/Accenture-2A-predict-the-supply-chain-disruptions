@@ -5,7 +5,7 @@
 
 ## Why we made it
 
-On the provided (real) data, next-week delay could not be predicted. Every model matched the training mean, because in that data nothing about week *t* carries over to week *t+1* (see `notebooks/00_project_rework.ipynb`). To show the rest of the framework (status rule, intervention policy, cost evaluation) working end to end, we built a dataset where week *t* **does** contain information about week *t+1*.
+On the supplied data, the tested next-week models performed about as well as the training-mean baseline. The simulator introduces persistent operating conditions so the team can measure how the forecasting and alert pipelines use information carried across weeks. [Supplied-data analysis](../../notebooks/regression/original/00_project_rework.ipynb)
 
 ## What stays the same as the real data
 
@@ -21,7 +21,7 @@ On the provided (real) data, next-week delay could not be predicted. Every model
 
 ## What is different (the assumptions)
 
-There is no generator script in this repository, so the numbers below are **measured from the file** (reproduced in `notebooks/08_real_vs_synthetic_comparison.ipynb`, Section 1, and `results/real_vs_synthetic/data_signal_check.csv`). Measurements of carry-over and correlations use weeks before 2026-06-07.
+The tables summarize measurements from the saved datasets. Carry-over and correlation measurements use weeks before 2026-06-07. [Comparison notebook](../../notebooks/regression/08_real_vs_synthetic_comparison.ipynb) · [Signal checks](../../results/regression/comparison/data_signal_check.csv)
 
 ### 1. Temporal persistence: delays carry over from week to week
 
@@ -55,11 +55,11 @@ Correlation of each week-*t* condition with the delay in the **same** week and i
 
 In the real data, conditions only explain the week they describe. In the synthetic data, **port congestion and container availability are the main leading signals**, and geopolitical risk is a weaker one.
 
-### 4. Noise: most of the delay is still unpredictable
+### 4. Forecast accuracy
 
 - This week's conditions plus last week's delay explain about **54%** of this week's delay (linear fit; typical error about 2.1 days).
 - Next week's delay is harder: the best model explains about **35%** (R² 0.35 on the test weeks).
-- So roughly two-thirds of next week's delay is noise. This is deliberate: the signal is real but not perfect.
+- The remaining variation is unexplained by the tested next-week model. The generator intentionally includes fresh random shocks and noisy measurements.
 
 ### Other differences to keep in mind
 
@@ -67,6 +67,12 @@ In the real data, conditions only explain the week they describe. In the synthet
 - **Routes were reassigned:** the route IDs match, but each route's countries and mode do not (only 14 of 50 routes keep the same mode). Mode counts: Sea 25, Air 15, Road 5, Rail 5 (real: Rail 16, Air 12, Sea 12, Road 10). Each dataset is scored with its own route-to-mode mapping.
 - **Reporting delay:** the synthetic experiments assume a week's delay is only finalized one week later, so the latest usable delay at forecast time is week *t−1*.
 
-## Open item for the team
+## Regenerate the dataset
 
-The exact generator settings (formulas, random seed, parameter values) are not in this repository. If the person who generated the file has the script, add it next to this README, so the table above can be replaced with the true settings and the dataset can be regenerated.
+From the repository root, use Python 3.11–3.13 and choose a new output directory:
+
+```bash
+python scripts/synthetic/generate_candidate_v2.py --output synthetic-reproduction
+```
+
+The generator writes `supply_chain_disruption_synthetic_candidate_v2.csv`, a manifest, and diagnostic tables. The generated CSV matches the repository dataset after normalizing line endings. The supplied data provides the column schema. The simulation uses fixed seed 101 and persistent route, terminal, and regional conditions, with new shocks each week. [Generator](../../scripts/synthetic/generate_candidate_v2.py) · [Parameters](../../configs/synthetic/candidate_v2.json)

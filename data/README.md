@@ -1,8 +1,12 @@
-# Data directory
+# Data
 
-- `synthetic/synthetic_supply_chain_disruption.csv`: current synthetic source dataset (a controlled proof of concept). Its assumptions are documented in [synthetic/README.md](synthetic/README.md).
-- `preprocessed/synthetic_model_ready.csv`: current derived synthetic modeling table.
-- `archive/`: original supplied source files and spreadsheet, retained unchanged.
-- `preprocessed/archive/`: original-data merged and modeling outputs.
+| Location | Contents |
+| --- | --- |
+| [archive/](archive) | Original supplied CSVs and spreadsheet. |
+| [preprocessed/archive/](preprocessed/archive) | Shared merged table for the supplied dataset. |
+| [preprocessed/classification/](preprocessed/classification) | Model-ready multiclass classification table. |
+| [preprocessed/regression/original/](preprocessed/regression/original) | Same-week and next-week delay modeling tables derived from the supplied dataset. |
+| [synthetic/](synthetic) | Generated source CSV and simulation assumptions. |
+| [preprocessed/regression/synthetic/](preprocessed/regression/synthetic) | Model-ready synthetic forecasting table. |
 
-Keep new data in its appropriate current directory; reserve `archive/` children for historical work. Existing synthetic files were not modified by archival. Archived notebook and generator paths were repaired without regenerating data.
+See [data comprehension](../data_comprehension.md) for the supplied dataset and merge.
