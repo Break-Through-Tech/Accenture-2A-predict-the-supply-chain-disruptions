@@ -1,0 +1,37 @@
+{
+  "version": "synthetic-preview-v1",
+  "seed": 101,
+  "rows": 5,
+  "start_date": "2015-01-04",
+  "burn_in_weeks": 104,
+  "provenance": "All numeric parameters are hypotheses, not estimated national statistics or calibrated shipping rates. Source CSV supplies column order only. Seed and central defaults follow the accepted plan.",
+  "route": {"route_id": "R1", "origin_country": "India", "destination_country": "United States", "shipping_method": "Sea", "trade_route_type": "Consumer Goods", "distance_km": 18000, "estimated_transit_days": 35},
+  "countries": {
+    "India": {"region": "South Asia", "event_region": "Asia", "income_group": "Lower middle income", "port_capacity_index": 65, "logistics_performance_index": 60, "trade_dependency_score": 45, "gdp_per_capita": 3000, "population": 1000000000, "iso3": "IND"},
+    "United States": {"region": "North America", "event_region": "North America", "income_group": "High income", "port_capacity_index": 80, "logistics_performance_index": 78, "trade_dependency_score": 30, "gdp_per_capita": 50000, "population": 300000000, "iso3": "USA"}
+  },
+  "terminals": [
+    {"id": "SYN_IND_SEA_01", "country": "India", "type": "synthetic sea terminal", "nominal_capacity": 10000},
+    {"id": "SYN_USA_SEA_01", "country": "United States", "type": "synthetic sea terminal", "nominal_capacity": 11000}
+  ],
+  "parameters": {
+    "mean_demand_tonnes": 8000, "global_phi": 0.6, "global_sd": 0.1,
+    "regional_phi": 0.6, "regional_sd": 0.1, "regional_demand_weight": 0.5,
+    "demand_log_sd": 0.15, "annual_demand_amplitude": 0,
+    "weather_phi": 0.35, "weather_sd": 0.18, "weather_base": 0.15,
+    "event_onset_probability": 0.01, "event_recovery_probability": 0.25,
+    "event_severity_min": 30, "event_severity_max": 80,
+    "weather_capacity_coefficient": 0.5, "event_capacity_loss": 0.25,
+    "capacity_log_sd": 0.03, "capacity_floor_tonnes": 1,
+    "baseline_delay_days": 3, "schedule_slack_days": 1,
+    "delay_t_df": 5, "delay_scale_days": 1, "delay_queue_scale_coefficient": 0.1,
+    "surprise_probability": 0.005, "surprise_min_days": 3, "surprise_max_days": 10,
+    "measurement_sd_points": 5,
+    "price_phi": 0.9, "price_global_loading": 0.1, "price_log_sd": 0.04,
+    "commodity_stress_base": 35, "commodity_stress_loading": 50,
+    "price_means": {"oil_usd_per_barrel": 70, "natural_gas_price": 3, "steel_price": 600, "wheat_price": 220, "copper_price": 7000},
+    "representative_shipment_tonnes": 20, "freight_usd_per_tonne_km": 0.01,
+    "freight_fuel_loading": 0.4, "freight_scarcity_loading": 0.2,
+    "emission_g_co2e_per_tonne_km": 10
+  }
+}
